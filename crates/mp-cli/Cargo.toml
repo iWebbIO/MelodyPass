@@ -1,0 +1,36 @@
+[package]
+name = "mp-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "melodypass"
+path = "src/main.rs"
+
+[dependencies]
+mp-common.workspace = true
+mp-config.workspace = true
+mp-transport.workspace = true
+mp-proxy.workspace = true
+mp-app.workspace = true
+mp-core.workspace = true
+tokio.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+x25519-dalek.workspace = true
+ed25519-dalek.workspace = true
+rand.workspace = true
+base64.workspace = true
+hex.workspace = true
+sha2.workspace = true
+rcgen.workspace = true
+uuid.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+webpki-roots.workspace = true
+chrono.workspace = true
