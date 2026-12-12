@@ -1,0 +1,21 @@
+[package]
+name = "mp-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mp-common.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+serde_yaml.workspace = true
+prost.workspace = true
+regex.workspace = true
+ipnet.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+bytes.workspace = true
+base64.workspace = true
+uuid.workspace = true
