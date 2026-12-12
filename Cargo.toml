@@ -1,0 +1,100 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mp-common",
+    "crates/mp-config",
+    "crates/mp-transport",
+    "crates/mp-proxy",
+    "crates/mp-app",
+    "crates/mp-core",
+    "crates/mp-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MPL-2.0"
+repository = "https://github.com/iWebbIO/MelodyPass"
+description = "MelodyPass — Full Rust rewrite of Xray-core with complete protocol and feature parity"
+
+[workspace.dependencies]
+# Async runtime & networking
+tokio = { version = "1.42", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec", "io", "net"] }
+futures = "0.3"
+bytes = "1.9"
+socket2 = { version = "0.5", features = ["all"] }
+async-trait = "0.1"
+pin-project-lite = "0.2"
+
+# TLS & Transport
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+webpki-roots = "0.26"
+rustls-pemfile = "2.2"
+rcgen = "0.13"
+tokio-tungstenite = { version = "0.24", default-features = false, features = ["connect", "handshake"] }
+http = "1.1"
+httparse = "1.9"
+h2 = "0.4"
+hyper = { version = "1.5", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+http-body-util = "0.1"
+
+# Cryptography
+ring = "0.17"
+aes = "0.8"
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+cfb-mode = "0.8"
+cipher = "0.4"
+sha2 = "0.10"
+sha1 = "0.10"
+sha3 = "0.10"
+md-5 = "0.10"
+blake3 = "1.5"
+hmac = "0.12"
+hkdf = "0.12"
+x25519-dalek = { version = "2.0", features = ["static_secrets"] }
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+rand = "0.8"
+crc32fast = "1.4"
+base64 = "0.22"
+hex = "0.4"
+subtle = "2.6"
+
+# Serialization & Config
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+serde_yaml = "0.9"
+prost = "0.13"
+uuid = { version = "1.11", features = ["v4", "v5", "serde"] }
+regex = "1.11"
+ipnet = "2.10"
+
+# CLI & Logging
+clap = { version = "4.5", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+thiserror = "2.0"
+anyhow = "1.0"
+dashmap = "6.1"
+parking_lot = "0.12"
+chrono = { version = "0.4", features = ["serde"] }
+url = "2.5"
+
+# Internal crates
+mp-common = { path = "crates/mp-common" }
+mp-config = { path = "crates/mp-config" }
+mp-transport = { path = "crates/mp-transport" }
+mp-proxy = { path = "crates/mp-proxy" }
+mp-app = { path = "crates/mp-app" }
+mp-core = { path = "crates/mp-core" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
